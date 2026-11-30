@@ -23,10 +23,13 @@ a{color:inherit;text-decoration:none}
 .dot{display:inline-block;width:9px;height:9px;border:1.5px solid currentColor;border-radius:50%;margin-right:8px;vertical-align:0}
 
 /* NAV */
-nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,48px);mix-blend-mode:difference;color:#e9b48f}
-nav .logo{font-family:var(--display);font-weight:900;font-size:clamp(26px,2.6vw,36px);letter-spacing:.01em;line-height:1}
-nav ul{display:flex;gap:28px;list-style:none}
-nav ul a:hover{opacity:.6}
+nav{position:absolute;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px clamp(16px,4vw,48px)}
+nav .logo{font-family:var(--display);font-weight:900;font-size:clamp(26px,2.6vw,36px);letter-spacing:.01em;line-height:1;color:var(--cognac)}
+nav ul{display:flex;gap:10px;list-style:none}
+nav ul a{display:block;padding:11px 18px;border-radius:99px;background:var(--navy);border:1.5px solid var(--cognac);color:var(--cognac);font-weight:600;transition:background .2s,color .2s}
+nav ul a:hover{background:var(--cognac);color:var(--navy)}
+nav ul li:last-child a{background:var(--cream);border-color:var(--cream);color:var(--navy)}
+nav ul li:last-child a:hover{background:var(--navy);border-color:var(--navy);color:var(--cream)}
 
 /* HERO */
 .hero{min-height:100svh;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:clamp(32px,5vw,80px);padding:110px clamp(16px,4vw,56px) 64px;position:relative;overflow:hidden}
@@ -131,7 +134,8 @@ footer{display:flex;justify-content:space-between;padding:20px clamp(16px,4vw,56
   .grid.v{grid-template-columns:repeat(2,1fr)}
 }
 @media (max-width:640px){
-  nav ul{gap:16px}
+  nav ul{gap:6px}
+  nav ul a{padding:9px 12px;letter-spacing:.12em}
   nav ul li:nth-child(2){display:none}
   .hero{padding-top:90px}
   .btn{flex:1;justify-content:center}
@@ -233,11 +237,11 @@ const WORKS=[
   {id:'w02',o:'h',t:'PUBG Mobile — эдит в 4K',tags:'игровой эдит · 4K',d:'0:17'},
   {id:'w09',o:'v',t:'Серёга: 7 дней в белой комнате',tags:'2d-анимация · сериал · озвучка',d:'1:04'},
   {id:'w04',o:'v',t:'Emu War — 3D-мультик',tags:'3d · озвучка · en',d:'1:07'},
-  {id:'w05',o:'v',t:'Суэцкий канал — история на карте',tags:'карта · шортс',d:'0:56'},
   {id:'w10',o:'v',t:'Самая короткая война — Занзибар',tags:'3d-персонажи · карта · озвучка',d:'0:33'},
+  {id:'w06',o:'v',t:'Как находят VPN — карта',tags:'карта · шортс',d:'0:38'},
 ];
 /* hero phone: cycle vertical previews */
-const heroV=document.getElementById('heroVid'),heroList=['w09','w10','w04','w05'];let hi=0;
+const heroV=document.getElementById('heroVid'),heroList=['w09','w10','w04','w06'];let hi=0;
 function heroNext(){heroV.src=`media/${heroList[hi++%heroList.length]}-loop.mp4`;heroV.play().catch(()=>{})}
 heroV.addEventListener('ended',heroNext);heroV.addEventListener('error',()=>setTimeout(heroNext,300));heroNext();
 const gH=document.getElementById('gridH'),gV=document.getElementById('gridV');
