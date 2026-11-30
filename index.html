@@ -234,10 +234,10 @@ const WORKS=[
   {id:'w09',o:'v',t:'Серёга: 7 дней в белой комнате',tags:'2d-анимация · сериал · озвучка',d:'1:04'},
   {id:'w04',o:'v',t:'Emu War — 3D-мультик',tags:'3d · озвучка · en',d:'1:07'},
   {id:'w05',o:'v',t:'Суэцкий канал — история на карте',tags:'карта · шортс',d:'0:56'},
-  {id:'w06',o:'v',t:'Как находят VPN — карта',tags:'карта · шортс',d:'0:38'},
+  {id:'w10',o:'v',t:'Самая короткая война — Занзибар',tags:'3d-персонажи · карта · озвучка',d:'0:33'},
 ];
 /* hero phone: cycle vertical previews */
-const heroV=document.getElementById('heroVid'),heroList=['w09','w04','w05','w06'];let hi=0;
+const heroV=document.getElementById('heroVid'),heroList=['w09','w10','w04','w05'];let hi=0;
 function heroNext(){heroV.src=`media/${heroList[hi++%heroList.length]}-loop.mp4`;heroV.play().catch(()=>{})}
 heroV.addEventListener('ended',heroNext);heroV.addEventListener('error',()=>setTimeout(heroNext,300));heroNext();
 const gH=document.getElementById('gridH'),gV=document.getElementById('gridV');
