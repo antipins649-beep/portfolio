@@ -279,7 +279,7 @@ const lb=document.getElementById('lb'),lbV=document.getElementById('lbVideo');
 function openLb(w){
   document.getElementById('lbCap').textContent=w.t;
   lbV.src=`media/${w.id}.mp4`;lbV.poster=`media/${w.id}.jpg`;
-  lb.classList.add('open');document.body.style.overflow='hidden';lbV.play().catch(()=>{});
+  lb.classList.add('open');document.body.style.overflow='hidden';lbV.volume=0.35;lbV.play().catch(()=>{});
 }
 function closeLb(){lbV.pause();lbV.removeAttribute('src');lbV.load();lb.classList.remove('open');document.body.style.overflow=''}
 document.getElementById('lbClose').onclick=closeLb;
