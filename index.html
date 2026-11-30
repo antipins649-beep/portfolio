@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SPEL — монтаж видео</title>
+<meta name="description" content="Монтаж видео: шортсы, игровые эдиты, трейлеры, 3D и анимация на картах.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#162447; --navy-2:#1c2d57; --navy-3:#0f1a35;
+  --cognac:#C97B4D; --cognac-2:#d68f63; --cream:#f3e6da;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --display:'Unbounded',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--navy);color:var(--cream);font-family:var(--mono);font-size:14px;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.label{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase}
+.dot{display:inline-block;width:9px;height:9px;border:1.5px solid currentColor;border-radius:50%;margin-right:8px;vertical-align:0}
+
+/* NAV */
+nav{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,48px);mix-blend-mode:difference;color:#e9b48f}
+nav .logo{font-family:var(--display);font-weight:900;font-size:18px;letter-spacing:.02em}
+nav ul{display:flex;gap:28px;list-style:none}
+nav ul a:hover{opacity:.6}
+
+/* HERO */
+.hero{min-height:100svh;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:clamp(32px,5vw,80px);padding:110px clamp(16px,4vw,56px) 64px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-8vw;top:0;bottom:0;width:38vw;background:var(--cognac);clip-path:polygon(22% 0,100% 0,100% 100%,0 100%);z-index:0}
+.hero > *{position:relative;z-index:1}
+.badge{display:inline-flex;align-items:center;gap:10px;color:var(--cognac);border:1.5px solid rgba(201,123,77,.5);padding:7px 14px;border-radius:99px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--cognac);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,5vw,76px);line-height:1.02;letter-spacing:-.03em;margin:26px 0 24px}
+.hero h1 em{font-style:normal;color:var(--cognac)}
+.hero .lead{max-width:520px;font-size:15px;opacity:.8}
+.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;border:1.5px solid var(--cognac);transition:.25s}
+.btn.fill{background:var(--cognac);color:var(--navy)}
+.btn.fill:hover{background:var(--cognac-2);border-color:var(--cognac-2)}
+.btn.line{color:var(--cognac)}
+.btn.line:hover{background:rgba(201,123,77,.12)}
+.facts{display:flex;gap:clamp(20px,3vw,44px);margin-top:48px;flex-wrap:wrap}
+.facts b{display:block;font-family:var(--display);font-weight:800;font-size:22px;color:var(--cream);letter-spacing:-.01em}
+.facts span{color:var(--cognac)}
+.phone{justify-self:center;width:min(300px,70vw);aspect-ratio:9/19;background:var(--navy-3);border-radius:38px;padding:10px;box-shadow:0 30px 80px rgba(5,10,25,.55),0 0 0 1.5px rgba(243,230,218,.12);position:relative;transform:rotate(3deg)}
+.phone video{width:100%;height:100%;object-fit:cover;border-radius:30px;background:#000;display:block}
+.phone::after{content:"";position:absolute;top:18px;left:50%;width:70px;height:18px;margin-left:-35px;border-radius:99px;background:var(--navy-3)}
+.phone .tag{position:absolute;left:-26px;bottom:52px;background:var(--cream);color:var(--navy);padding:8px 12px;transform:rotate(-3deg);box-shadow:0 10px 30px rgba(5,10,25,.4)}
+
+/* SECTION shell */
+section{padding:clamp(64px,10vw,130px) clamp(16px,4vw,56px)}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(32px,5vw,64px);flex-wrap:wrap}
+.sec-head h2{font-family:var(--display);font-weight:900;font-size:clamp(40px,7vw,110px);line-height:.9;letter-spacing:-.04em;text-transform:lowercase}
+.sec-head p{max-width:360px;opacity:.75}
+
+/* SERVICES */
+.services{background:var(--cognac);color:var(--navy)}
+.svc{display:grid;grid-template-columns:repeat(4,1fr);border-top:1.5px solid var(--navy)}
+.svc div{padding:28px 22px 30px 0;border-right:1.5px solid rgba(22,36,71,.25);margin-right:22px}
+.svc div:last-child{border-right:0}
+.svc h3{font-family:var(--display);font-weight:800;font-size:20px;line-height:1.1;margin:14px 0 10px;text-transform:lowercase}
+.svc p{font-size:13px;opacity:.8}
+
+/* WORKS */
+.works h2 span{color:var(--cognac)}
+.group-title{display:flex;justify-content:space-between;color:var(--cognac);padding:14px 0;border-top:1.5px solid rgba(201,123,77,.4);margin:56px 0 22px}
+.group-title:first-of-type{margin-top:0}
+.grid{display:grid;gap:22px}
+.grid.h{grid-template-columns:repeat(2,1fr)}
+.grid.v{grid-template-columns:repeat(4,1fr)}
+.card{position:relative;cursor:pointer;overflow:hidden;outline:none}
+.card .media{position:relative;overflow:hidden;background:var(--navy-3)}
+.grid.h .media{aspect-ratio:16/9}
+.grid.v .media{aspect-ratio:9/16}
+.card img,.card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1),opacity .3s}
+.card video{opacity:0}
+.card.playing video{opacity:1}
+.card:hover img,.card:hover video,.card:focus-visible img{transform:scale(1.04)}
+.card .num{position:absolute;top:14px;left:14px;z-index:2;background:var(--navy);color:var(--cognac);padding:4px 8px}
+.card .dur{position:absolute;top:14px;right:14px;z-index:2;background:var(--cognac);color:var(--navy);padding:4px 8px}
+.card .play{position:absolute;right:14px;bottom:14px;z-index:2;width:46px;height:46px;border-radius:50%;background:var(--cognac);color:var(--navy);display:grid;place-items:center;transform:scale(.7);opacity:0;transition:.3s}
+.card:hover .play,.card:focus-visible .play{transform:none;opacity:1}
+.card .info{padding:16px 2px 4px;background:var(--navy)}
+.card h3{font-family:var(--display);font-weight:800;font-size:clamp(16px,1.6vw,22px);line-height:1.15;letter-spacing:-.01em;color:var(--cream)}
+.card .tags{color:var(--cognac);margin-top:6px}
+.card:focus-visible{box-shadow:0 0 0 2px var(--cognac)}
+
+/* PROCESS */
+.process{background:var(--navy-2)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.step{border-top:1.5px solid var(--cognac);padding-top:18px}
+.step .n{font-family:var(--display);font-weight:900;font-size:56px;line-height:1;color:var(--cognac)}
+.step h3{font-family:var(--display);font-weight:800;font-size:18px;margin:14px 0 8px;text-transform:lowercase}
+.step p{opacity:.75;font-size:13px}
+
+/* CONTACT split */
+.contact{display:grid;grid-template-columns:1fr 1fr;padding:0}
+.contact > div{padding:clamp(64px,9vw,120px) clamp(16px,4vw,56px)}
+.contact .l{background:var(--navy)}
+.contact .r{background:var(--cognac);color:var(--navy);display:flex;flex-direction:column;justify-content:space-between;gap:40px}
+.contact h2{font-family:var(--display);font-weight:900;font-size:clamp(44px,7vw,110px);line-height:.88;letter-spacing:-.04em;color:var(--cognac)}
+.contact .l p{margin-top:24px;max-width:380px;opacity:.75}
+.links a{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1.5px solid rgba(22,36,71,.35);font-family:var(--display);font-weight:800;font-size:clamp(20px,2.4vw,32px);text-transform:lowercase;transition:padding .25s}
+.links a:hover{padding-left:12px}
+.links a span{font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.2em;text-transform:uppercase}
+footer{display:flex;justify-content:space-between;padding:20px clamp(16px,4vw,56px);color:var(--cognac);background:var(--navy-3);gap:12px;flex-wrap:wrap}
+
+/* LIGHTBOX */
+.lb{position:fixed;inset:0;z-index:100;background:rgba(10,16,32,.94);display:none;align-items:center;justify-content:center;padding:56px 16px 24px}
+.lb.open{display:flex}
+.lb video{max-width:100%;max-height:100%;background:#000;box-shadow:0 0 0 1.5px var(--cognac)}
+.lb .close{position:absolute;top:14px;right:16px;color:var(--cognac);cursor:pointer;background:none;border:0;font:inherit}
+.lb .cap{position:absolute;top:18px;left:16px;color:var(--cream);right:110px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.hero .bars i{animation:none}}
+
+/* RESPONSIVE */
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero::before{right:0;left:0;top:auto;width:auto;height:34%;clip-path:polygon(0 30%,100% 0,100% 100%,0 100%)}
+  .svc,.steps{grid-template-columns:1fr 1fr}
+  .svc div:nth-child(2){border-right:0}
+  .grid.v{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:640px){
+  nav ul{gap:16px}
+  nav ul li:nth-child(2){display:none}
+  .hero{padding-top:90px}
+  .btn{flex:1;justify-content:center}
+  .phone{width:min(250px,66vw)}
+  .phone .tag{left:-12px}
+  .grid.h{grid-template-columns:1fr}
+  .grid.v{gap:12px}
+  .svc,.steps{grid-template-columns:1fr}
+  .svc div{border-right:0;border-bottom:1.5px solid rgba(22,36,71,.25);margin-right:0}
+  .contact{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#top">SPEL</a>
+  <ul class="label">
+    <li><a href="#works">Работы</a></li>
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#contact">Связаться</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <div>
+    <span class="badge label"><i></i>свободен для заказов</span>
+    <h1>Монтирую ролики, которые <em>досматривают</em> до&nbsp;конца</h1>
+    <p class="lead">Шортсы и TikTok, игровые эдиты, 2D и 3D-мультики, истории на анимированной карте. Хук с первого кадра, быстрый темп, звук и субтитры.</p>
+    <div class="btns">
+      <a class="btn fill" href="#works">Смотреть работы ↓</a>
+      <a class="btn line" href="https://t.me/Spel_17" target="_blank" rel="noopener">Написать в Telegram</a>
+    </div>
+    <div class="facts label">
+      <div><b>9:16 / 16:9</b><span>любой формат</span></div>
+      <div><b>до 4K</b><span>качество</span></div>
+      <div><b>2D · 3D</b><span>анимация</span></div>
+    </div>
+  </div>
+  <div class="phone">
+    <video id="heroVid" muted playsinline autoplay></video>
+    <span class="tag label">шортсы · 9:16</span>
+  </div>
+</header>
+
+<section class="services" id="services">
+  <div class="sec-head rv">
+    <h2>что делаю</h2>
+    <p>Беру исходники или идею, отдаю готовый ролик под нужную площадку: со звуком, субтитрами и обложкой.</p>
+  </div>
+  <div class="svc rv">
+    <div><span class="label">01</span><h3>шортсы и tiktok</h3><p>Вертикальные ролики 30–60 с: хук в первую секунду, быстрые склейки, субтитры, луп в конце.</p></div>
+    <div><span class="label">02</span><h3>игровые эдиты</h3><p>Хайлайты CS2, Rust, PUBG под бит: velocity, зумы, шейки, цветокор, до 4K.</p></div>
+    <div><span class="label">03</span><h3>трейлеры и интро</h3><p>Трейлеры игр и интро каналов: титры, моушн, саунд-дизайн.</p></div>
+    <div><span class="label">04</span><h3>3d и карты</h3><p>Мультики в 3D, исторические и новостные ролики с анимированной картой и озвучкой.</p></div>
+  </div>
+</section>
+
+<section class="works" id="works">
+  <div class="sec-head rv">
+    <h2>мои <span>работы</span></h2>
+    <p>Наведи на карточку, чтобы увидеть фрагмент. Нажми, чтобы смотреть целиком со звуком.</p>
+  </div>
+
+  <div class="group-title label rv"><span>горизонталь · 16:9</span><span>02 работы</span></div>
+  <div class="grid h" id="gridH"></div>
+
+  <div class="group-title label rv"><span>вертикаль · 9:16</span><span>04 работы</span></div>
+  <div class="grid v" id="gridV"></div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="l rv">
+    <p class="label" style="color:var(--cognac);margin-bottom:22px">контакты</p>
+    <h2>есть<br>ролик?</h2>
+    <p>Пиши: обсудим задачу, сроки и цену. Отвечаю быстро.</p>
+  </div>
+  <div class="r">
+    <p class="label">где меня найти</p>
+    <div class="links">
+      <a href="https://t.me/Spel_17" target="_blank" rel="noopener">telegram <span>@spel_17 →</span></a>
+      <a href="https://t.me/armadilon0" target="_blank" rel="noopener">тг-канал <span>@armadilon0 →</span></a>
+      <a href="https://steamcommunity.com/profiles/76561199728480919/" target="_blank" rel="noopener">steam <span style="text-transform:none">SpeL →</span></a>
+    </div>
+  </div>
+</section>
+
+<footer class="label"><span>© 2026 SPEL</span><span>монтаж видео</span></footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true">
+  <span class="cap label" id="lbCap"></span>
+  <button class="close label" id="lbClose">закрыть ✕</button>
+  <video id="lbVideo" controls playsinline></video>
+</div>
+
+<script>
+const WORKS=[
+  {id:'w01',o:'h',t:'Rust — эдит хайлайтов',tags:'игровой эдит · бит · цветокор',d:'0:40'},
+  {id:'w02',o:'h',t:'PUBG Mobile — эдит в 4K',tags:'игровой эдит · 4K',d:'0:17'},
+  {id:'w09',o:'v',t:'Серёга: 7 дней в белой комнате',tags:'2d-анимация · сериал · озвучка',d:'1:19'},
+  {id:'w04',o:'v',t:'Emu War — 3D-мультик',tags:'3d · озвучка · en',d:'1:07'},
+  {id:'w05',o:'v',t:'Суэцкий канал — история на карте',tags:'карта · шортс',d:'0:56'},
+  {id:'w06',o:'v',t:'Как находят VPN — карта',tags:'карта · шортс',d:'0:38'},
+];
+/* hero phone: cycle vertical previews */
+const heroV=document.getElementById('heroVid'),heroList=['w09','w04','w05','w06'];let hi=0;
+function heroNext(){heroV.src=`media/${heroList[hi++%heroList.length]}-loop.mp4`;heroV.play().catch(()=>{})}
+heroV.addEventListener('ended',heroNext);heroV.addEventListener('error',()=>setTimeout(heroNext,300));heroNext();
+const gH=document.getElementById('gridH'),gV=document.getElementById('gridV');
+WORKS.forEach((w,i)=>{
+  const el=document.createElement('article');
+  el.className='card rv';el.tabIndex=0;
+  el.innerHTML=`<div class="media">
+      <img src="media/${w.id}.jpg" alt="${w.t}" loading="lazy">
+      <video muted loop playsinline preload="none" data-src="media/${w.id}-loop.mp4"></video>
+      <span class="num label">${String(i+1).padStart(2,'0')}</span>
+      <span class="dur label">${w.d}</span>
+      <span class="play">▶</span>
+    </div>
+    <div class="info"><h3>${w.t}</h3><div class="tags label">${w.tags}</div></div>`;
+  const v=el.querySelector('video');
+  const start=()=>{if(!v.src)v.src=v.dataset.src;v.play().then(()=>el.classList.add('playing')).catch(()=>{})};
+  const stop=()=>{v.pause();el.classList.remove('playing')};
+  el.addEventListener('mouseenter',start);el.addEventListener('mouseleave',stop);
+  el.addEventListener('click',()=>openLb(w));
+  el.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLb(w)}});
+  (w.o==='h'?gH:gV).appendChild(el);
+});
+
+/* on touch screens: autoplay loops of cards in view */
+if(matchMedia('(hover:none)').matches){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{
+    const v=e.target.querySelector('video');
+    if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().then(()=>e.target.classList.add('playing')).catch(()=>{})}
+    else{v.pause();e.target.classList.remove('playing')}
+  }),{threshold:.6});
+  document.querySelectorAll('.card').forEach(c=>io.observe(c));
+}
+
+const lb=document.getElementById('lb'),lbV=document.getElementById('lbVideo');
+function openLb(w){
+  document.getElementById('lbCap').textContent=w.t;
+  lbV.src=`media/${w.id}.mp4`;lbV.poster=`media/${w.id}.jpg`;
+  lb.classList.add('open');document.body.style.overflow='hidden';lbV.play().catch(()=>{});
+}
+function closeLb(){lbV.pause();lbV.removeAttribute('src');lbV.load();lb.classList.remove('open');document.body.style.overflow=''}
+document.getElementById('lbClose').onclick=closeLb;
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+
+const ro=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(n=>ro.observe(n));
+</script>
+</body>
+</html>
