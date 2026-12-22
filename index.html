@@ -3,20 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SpeL: монтаж и анимация</title>
-<meta name="claude:search" content="Портфолио автора роликов: монтаж, 3D-мультики, 2D-сериалы, карты и моушн-дизайн. На странице яркие 3D-игрушки, телефон с играющими роликами, список работ и контакты. Работы открываются в плеере со звуком.">
-<meta name="description" content="Монтирую ролики, рисую 2D и 3D-мультики, делаю карты и моушн-дизайн для TikTok, Shorts и YouTube.">
+<title>SpeL: мультики и ролики на заказ</title>
+<meta name="claude:search" content="Сайт автора роликов: мультики, 2D-сериалы, карты, моушн-дизайн и монтаж на заказ. На странице яркие 3D-игрушки, телефон с играющими роликами, список работ, услуги, порядок работы и контакты. Работы открываются в плеере со звуком.">
+<meta name="description" content="Мультики и ролики на заказ: 2D и 3D-анимация, истории на карте, моушн-дизайн и монтаж для TikTok, Shorts и YouTube.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="SpeL: монтаж и анимация">
+<meta property="og:title" content="SpeL: мультики и ролики на заказ">
 <meta property="og:description" content="Ролики, 2D и 3D-мультики, карты и моушн-дизайн для TikTok, Shorts и YouTube.">
 <meta property="og:image" content="https://antipins649-beep.github.io/portfolio/cover.jpg">
 <meta name="theme-color" content="#CFE6FB">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
-<link rel="modulepreload" href="vendor/three.module.min.js"><link rel="modulepreload" href="vendor/three.core.min.js"><link rel="modulepreload" href="vendor/addons/loaders/GLTFLoader.js"><link rel="modulepreload" href="vendor/addons/loaders/DRACOLoader.js"><link rel="modulepreload" href="vendor/addons/utils/BufferGeometryUtils.js"><link rel="modulepreload" href="toys.js?v=3">
+<link rel="preload" href="font/rubik-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=5">
+<link rel="modulepreload" href="vendor/three.module.min.js"><link rel="modulepreload" href="vendor/three.core.min.js"><link rel="modulepreload" href="vendor/addons/loaders/GLTFLoader.js"><link rel="modulepreload" href="vendor/addons/loaders/DRACOLoader.js"><link rel="modulepreload" href="vendor/addons/utils/BufferGeometryUtils.js"><link rel="modulepreload" href="toys.js?v=5">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
 </head>
 <body>
@@ -25,9 +23,9 @@
 <header class="nav">
   <a class="logo" href="#top" aria-label="SpeL, наверх">SpeL</a>
   <nav aria-label="Разделы">
-    <a href="#toon">3D</a><a href="#series">2D</a><a href="#maps">Карты</a><a href="#motion">Моушн</a><a href="#games">Игры</a>
+    <a href="#toon">3D</a><a href="#series">2D</a><a href="#maps">Карты</a><a href="#motion">Моушн</a><a href="#games">Игры</a><a href="#services">Услуги</a><a href="#order">Как заказать</a>
   </nav>
-  <a class="btn small" href="https://t.me/Spel_17" target="_blank" rel="noopener">Написать</a>
+  <a class="btn small" href="https://t.me/Spel_17?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D1%80%D0%BE%D0%BB%D0%B8%D0%BA.%0A%D0%A2%D0%B5%D0%BC%D0%B0%3A%20%0A%D0%93%D0%B4%D0%B5%20%D0%B2%D1%8B%D0%B9%D0%B4%D0%B5%D1%82%20%28TikTok%2C%20Shorts%2C%20YouTube%29%3A%20%0A%D0%94%D0%BB%D0%B8%D0%BD%D0%B0%3A%20%0A%D0%9F%D1%80%D0%B8%D0%BC%D0%B5%D1%80%2C%20%D0%BA%D0%BE%D1%82%D0%BE%D1%80%D1%8B%D0%B9%20%D0%BD%D1%80%D0%B0%D0%B2%D0%B8%D1%82%D1%81%D1%8F%3A%20" target="_blank" rel="noopener">Заказать</a>
 </header>
 
 <div class="world" aria-hidden="true"><canvas id="gl"></canvas></div>
@@ -36,12 +34,12 @@
   <section class="hero" id="top" data-scene="hero">
     <div class="in">
       <div class="say">
-        <h1>Монтирую ролики <span>и рисую мультики</span></h1>
+        <h1>Мультики и ролики <span>на заказ</span></h1>
         <div class="side">
-          <p>Для TikTok, Shorts и YouTube. Беру твои исходники или просто идею, отдаю готовый файл со звуком и субтитрами.</p>
+          <p>Для TikTok, Shorts и YouTube. Присылаешь идею или исходники, получаешь готовый ролик: сценарий, рисовка, озвучка, звук и субтитры.</p>
           <div class="btns">
-            <a class="btn" href="https://t.me/Spel_17" target="_blank" rel="noopener">Написать в Telegram</a>
-            <a class="btn ghost" href="#works"><span class="l">Смотреть работы</span><span class="s">Работы</span></a>
+            <a class="btn" href="https://t.me/Spel_17?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D1%80%D0%BE%D0%BB%D0%B8%D0%BA.%0A%D0%A2%D0%B5%D0%BC%D0%B0%3A%20%0A%D0%93%D0%B4%D0%B5%20%D0%B2%D1%8B%D0%B9%D0%B4%D0%B5%D1%82%20%28TikTok%2C%20Shorts%2C%20YouTube%29%3A%20%0A%D0%94%D0%BB%D0%B8%D0%BD%D0%B0%3A%20%0A%D0%9F%D1%80%D0%B8%D0%BC%D0%B5%D1%80%2C%20%D0%BA%D0%BE%D1%82%D0%BE%D1%80%D1%8B%D0%B9%20%D0%BD%D1%80%D0%B0%D0%B2%D0%B8%D1%82%D1%81%D1%8F%3A%20" target="_blank" rel="noopener">Заказать в Telegram</a>
+            <a class="btn ghost" href="#works">Смотреть работы</a>
           </div>
         </div>
       </div>
@@ -56,7 +54,7 @@
       <div class="stage" role="img" aria-label="Наполеон, кролики, Пизанская башня и телефон с мультиком"></div>
       <div class="txt">
         <h2>3D-мультики</h2>
-        <p>Короткие истории с моими героями. Делаю целиком: сценарий, рисовка, озвучка, музыка и звуки.</p>
+        <p>Короткие истории от сценария до последнего звука. Здесь озвучка английская, на русском делаю так же.</p>
         <div class="list" data-list="toon"></div>
       </div>
     </div>
@@ -106,13 +104,72 @@
     </div>
   </section>
 
+  <section class="services" id="services">
+    <div class="wrap">
+      <h2>Что можно заказать</h2>
+      <ul class="cards">
+        <li class="card c1">
+          <h3>Мультик под ключ</h3>
+          <p>Придумываю сценарий, рисую героев и мир, записываю озвучку, ставлю музыку и звуки. В 3D или рисованный.</p>
+          <p class="who">Для канала, бренда, подарка</p>
+          <div class="acts"><button type="button" class="chip" data-open="rabbits"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 0l13 8-13 8z"/></svg>Пример</button><a class="chip dark" href="https://t.me/Spel_17?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%3A%20%D0%BC%D1%83%D0%BB%D1%8C%D1%82%D0%B8%D0%BA%20%D0%BF%D0%BE%D0%B4%20%D0%BA%D0%BB%D1%8E%D1%87.%0A%D0%A2%D0%B5%D0%BC%D0%B0%3A%20" target="_blank" rel="noopener" aria-label="Заказать: Мультик под ключ">Заказать</a></div>
+        </li>
+        <li class="card c2">
+          <h3>История на карте</h3>
+          <p>Границы, маршруты и даты двигаются вместе с голосом. Сложная тема становится понятной за минуту.</p>
+          <p class="who">Для истории, новостей, путешествий</p>
+          <div class="acts"><button type="button" class="chip" data-open="zanzibar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 0l13 8-13 8z"/></svg>Пример</button><a class="chip dark" href="https://t.me/Spel_17?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%3A%20%D0%B8%D1%81%D1%82%D0%BE%D1%80%D0%B8%D1%8E%20%D0%BD%D0%B0%20%D0%BA%D0%B0%D1%80%D1%82%D0%B5.%0A%D0%A2%D0%B5%D0%BC%D0%B0%3A%20" target="_blank" rel="noopener" aria-label="Заказать: История на карте">Заказать</a></div>
+        </li>
+        <li class="card c3">
+          <h3>Моушн-ролик</h3>
+          <p>Текст, коллаж и предметы под голос. Можно без лица в кадре и без съёмки.</p>
+          <p class="who">Для рекламы, рилсов, экспертов</p>
+          <div class="acts"><button type="button" class="chip" data-open="collage"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 0l13 8-13 8z"/></svg>Пример</button><a class="chip dark" href="https://t.me/Spel_17?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%3A%20%D0%BC%D0%BE%D1%83%D1%88%D0%BD-%D1%80%D0%BE%D0%BB%D0%B8%D0%BA.%0A%D0%A2%D0%B5%D0%BC%D0%B0%3A%20" target="_blank" rel="noopener" aria-label="Заказать: Моушн-ролик">Заказать</a></div>
+        </li>
+        <li class="card c4">
+          <h3>Монтаж и игровые эдиты</h3>
+          <p>Беру твои записи, выбираю лучшее, режу под бит: замедления, зумы, цвет, титры.</p>
+          <p class="who">Для стримеров и игровых каналов</p>
+          <div class="acts"><button type="button" class="chip" data-open="rust"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 0l13 8-13 8z"/></svg>Пример</button><a class="chip dark" href="https://t.me/Spel_17?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%3A%20%D0%BC%D0%BE%D0%BD%D1%82%D0%B0%D0%B6%20%D0%B8%D0%B7%20%D0%BC%D0%BE%D0%B8%D1%85%20%D0%B7%D0%B0%D0%BF%D0%B8%D1%81%D0%B5%D0%B9.%0A%D0%A2%D0%B5%D0%BC%D0%B0%3A%20" target="_blank" rel="noopener" aria-label="Заказать: Монтаж и игровые эдиты">Заказать</a></div>
+        </li>
+      </ul>
+      <div class="serial">
+        <div><h3>Нужен сериал, а не один ролик?</h3>
+        <p>Придумаю героев для твоего канала и буду делать серию за серией: те же лица, тот же голос, новые истории.</p></div>
+        <a class="btn" href="https://t.me/Spel_17?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%3A%20%D1%81%D0%B5%D1%80%D0%B8%D0%B0%D0%BB%20%D1%81%D0%BE%20%D1%81%D0%B2%D0%BE%D0%B8%D0%BC%D0%B8%20%D0%B3%D0%B5%D1%80%D0%BE%D1%8F%D0%BC%D0%B8.%0A%D0%A2%D0%B5%D0%BC%D0%B0%3A%20" target="_blank" rel="noopener">Обсудить сериал</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="order" id="order">
+    <div class="wrap">
+      <h2>От идеи до файла</h2>
+      <ol class="steps">
+        <li><h3>Рассказываешь</h3><p>Тема, площадка и длина. Одного предложения хватит, чтобы начать разговор.</p></li>
+        <li><h3>Согласуем текст и цену</h3><p>Называю срок и цену до начала работы. Для мультика сначала присылаю сценарий: в нём легко всё поменять.</p></li>
+        <li><h3>Смотришь черновик</h3><p>Показываю голос и первые сцены. Говоришь, что поправить, пока ролик ещё не собран целиком.</p></li>
+        <li><h3>Получаешь ролик</h3><p>Готовый файл со звуком и субтитрами, вертикальный или горизонтальный. Можно сразу выкладывать.</p></li>
+      </ol>
+      <div class="faq">
+        <h2>Частые вопросы</h2>
+        <div>
+          <details><summary>Сколько стоит ролик?</summary><p>Цена зависит от длины, числа героев и сцен. Напиши задачу, и я назову сумму до начала работы.</p></details>
+          <details><summary>У меня нет сценария. Это проблема?</summary><p>Нет. Хватит темы. Сценарий напишу и пришлю тебе на проверку, рисовать начну после твоего «да».</p></details>
+          <details><summary>Кто озвучивает?</summary><p>Нейросетевой диктор на русском или английском. Если хочешь свой голос, пришли запись, соберу ролик под неё.</p></details>
+          <details><summary>Можно вставить моих героев или логотип?</summary><p>Да. Пришли картинки или опиши словами, перерисую в стиле ролика.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="contact" id="contact" data-scene="contact">
     <div class="in">
       <div class="stage" role="img" aria-label="Бумажный самолётик летает над хлопушкой"></div>
       <div class="txt">
         <h2>Напиши, какой ролик тебе нужен</h2>
-        <p>Пришли пример, который нравится, и пару слов о задаче. Отвечу по срокам и цене.</p>
-        <a class="btn big" href="https://t.me/Spel_17" target="_blank" rel="noopener">@Spel_17 в Telegram</a>
+        <p>Кнопка откроет Telegram с готовой заготовкой, останется дописать своё:</p>
+        <ul class="brief"><li>тема ролика</li><li>где он выйдет</li><li>длина</li><li>пример, который нравится</li></ul>
+        <a class="btn big" href="https://t.me/Spel_17?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D1%80%D0%BE%D0%BB%D0%B8%D0%BA.%0A%D0%A2%D0%B5%D0%BC%D0%B0%3A%20%0A%D0%93%D0%B4%D0%B5%20%D0%B2%D1%8B%D0%B9%D0%B4%D0%B5%D1%82%20%28TikTok%2C%20Shorts%2C%20YouTube%29%3A%20%0A%D0%94%D0%BB%D0%B8%D0%BD%D0%B0%3A%20%0A%D0%9F%D1%80%D0%B8%D0%BC%D0%B5%D1%80%2C%20%D0%BA%D0%BE%D1%82%D0%BE%D1%80%D1%8B%D0%B9%20%D0%BD%D1%80%D0%B0%D0%B2%D0%B8%D1%82%D1%81%D1%8F%3A%20" target="_blank" rel="noopener">@Spel_17 в Telegram</a>
         <ul class="links">
           <li><a href="https://t.me/armadilon0" target="_blank" rel="noopener">Телеграм-канал</a></li>
           <li><a href="https://steamcommunity.com/profiles/76561199728480919/" target="_blank" rel="noopener">Steam</a></li>
@@ -124,6 +181,7 @@
 
 <dialog id="player" aria-label="Просмотр ролика">
   <div class="bar"><strong id="pTitle"></strong>
+    <a class="want" id="pWant" target="_blank" rel="noopener">Хочу такой же</a>
     <button type="button" id="pPrev" aria-label="Предыдущий ролик"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button type="button" id="pNext" aria-label="Следующий ролик"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     <button type="button" id="pClose" aria-label="Закрыть"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -131,7 +189,7 @@
   <video id="pVideo" controls playsinline></video>
 </dialog>
 
-<script src="site.js?v=3"></script>
-<script type="module" src="toys.js?v=3"></script>
+<script src="site.js?v=5"></script>
+<script type="module" src="toys.js?v=5"></script>
 </body>
 </html>

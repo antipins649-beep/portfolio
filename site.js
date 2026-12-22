@@ -3,23 +3,24 @@
   // id = имя файлов в media/: <id>.mp4 (целиком, со звуком), <id>-loop.mp4 (фрагменты без звука), <id>.jpg
   const WORKS = {
     toon: [
-      { id: 'rabbits', t: 'Кролики против Наполеона', d: '1:08, на английском' },
-      { id: 'pisa', t: 'Почему не падает Пизанская башня', d: '1:06, на английском' },
-      { id: 'molasses', t: 'Как патока затопила Бостон', d: '1:13, на английском' },
-      { id: 'vasa', t: 'Корабль, который утонул в первый день', d: '1:09, на английском' },
+      { id: 'rabbits', t: 'Кролики против Наполеона', d: '1:08, сценарий, 3D, озвучка, звук' },
+      { id: 'pisa', t: 'Почему не падает Пизанская башня', d: '1:06, сценарий, 3D, озвучка, звук' },
+      { id: 'molasses', t: 'Как патока затопила Бостон', d: '1:13, сценарий, 3D, озвучка, звук' },
+      { id: 'vasa', t: 'Корабль, который утонул в первый день', d: '1:09, сценарий, 3D, озвучка, звук' },
     ],
     series: [
-      { id: 'baboon', t: 'Семь дней с бабуином', d: '0:56, первая серия' },
-      { id: 'batya', t: 'Поменялся жизнями с батей', d: '0:56, первая серия' },
+      { id: 'telefon', t: 'Семь дней не трогать телефон', d: '1:01, сценарий, герои, голос, звук' },
+      { id: 'baboon', t: 'Семь дней с бабуином', d: '0:56, сценарий, герои, голос, звук' },
+      { id: 'batya', t: 'Поменялся жизнями с батей', d: '0:56, сценарий, герои, голос, звук' },
     ],
     maps: [
-      { id: 'baarle', t: 'Дом в двух странах', d: '0:20, коллаж на карте' },
-      { id: 'zanzibar', t: 'Самая короткая война', d: '1:13, 3D-герои на карте' },
+      { id: 'baarle', t: 'Дом в двух странах', d: '0:20, коллаж, карта, голос' },
+      { id: 'zanzibar', t: 'Самая короткая война', d: '1:13, сценарий, 3D-герои, карта, голос' },
     ],
-    motion: [{ id: 'collage', t: 'Бизнес-идея за 20 секунд', d: '0:20, коллаж и текст под голос' }],
+    motion: [{ id: 'collage', t: 'Бизнес-идея за 20 секунд', d: '0:20, коллаж, текст и движение под голос' }],
     games: [
-      { id: 'rust', t: 'Rust: хайлайты под бит', d: '0:40', wide: true },
-      { id: 'pubg', t: 'PUBG Mobile: эдит в 4K', d: '0:17', wide: true },
+      { id: 'rust', t: 'Rust: хайлайты под бит', d: '0:40, нарезка, зумы, цвет', wide: true },
+      { id: 'pubg', t: 'PUBG Mobile: эдит в 4K', d: '0:17, синхрон с музыкой, цвет', wide: true },
     ],
   };
   const ALL = Object.values(WORKS).flat();
@@ -51,6 +52,7 @@
     at = (i + ALL.length) % ALL.length;
     const w = ALL[at];
     $('#pTitle').textContent = w.t;
+    $('#pWant').href = 'https://t.me/Spel_17?text=' + encodeURIComponent(`Привет! Хочу ролик как «${w.t}» с твоего сайта.\nМоя тема: `);
     vid.poster = `media/${w.id}.jpg`; vid.src = `media/${w.id}.mp4`;
     vid.volume = .35;
     vid.play().catch(() => {});
@@ -61,6 +63,7 @@
     show(ALL.findIndex(w => w.id === id));
   }
   dlg.addEventListener('close', () => { vid.pause(); vid.removeAttribute('src'); vid.load(); document.documentElement.style.overflow = ''; });
+  document.querySelectorAll('[data-open]').forEach(b => b.onclick = () => open(b.dataset.open));
   $('#pClose').onclick = () => dlg.close();
   $('#pPrev').onclick = () => show(at - 1);
   $('#pNext').onclick = () => show(at + 1);
