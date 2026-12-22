@@ -16,7 +16,9 @@ a{color:inherit}
 .skip{position:absolute;left:-999px;z-index:30;background:#fff;padding:10px 16px}
 .skip:focus{left:12px;top:12px}
 
-#gl{position:absolute;left:0;top:0;z-index:1;pointer-events:none;display:block}
+/* the 3D layer follows the screen; this frame ends with the page, so it can never make the page longer */
+.world{position:absolute;inset:0;z-index:1;overflow:hidden;overflow:clip;pointer-events:none}
+#gl{position:absolute;left:0;top:0;display:block}
 
 /* nav */
 .nav{position:fixed;inset:14px var(--pad) auto;z-index:20;display:flex;align-items:center;gap:8px;pointer-events:none}

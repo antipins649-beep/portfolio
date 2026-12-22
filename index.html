@@ -15,8 +15,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
-<link rel="modulepreload" href="vendor/three.module.min.js"><link rel="modulepreload" href="vendor/three.core.min.js"><link rel="modulepreload" href="vendor/addons/loaders/GLTFLoader.js"><link rel="modulepreload" href="vendor/addons/loaders/DRACOLoader.js"><link rel="modulepreload" href="vendor/addons/utils/BufferGeometryUtils.js"><link rel="modulepreload" href="toys.js">
+<link rel="stylesheet" href="style.css?v=3">
+<link rel="modulepreload" href="vendor/three.module.min.js"><link rel="modulepreload" href="vendor/three.core.min.js"><link rel="modulepreload" href="vendor/addons/loaders/GLTFLoader.js"><link rel="modulepreload" href="vendor/addons/loaders/DRACOLoader.js"><link rel="modulepreload" href="vendor/addons/utils/BufferGeometryUtils.js"><link rel="modulepreload" href="toys.js?v=3">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
 </head>
 <body>
@@ -30,7 +30,7 @@
   <a class="btn small" href="https://t.me/Spel_17" target="_blank" rel="noopener">Написать</a>
 </header>
 
-<canvas id="gl" aria-hidden="true"></canvas>
+<div class="world" aria-hidden="true"><canvas id="gl"></canvas></div>
 
 <main>
   <section class="hero" id="top" data-scene="hero">
@@ -131,7 +131,7 @@
   <video id="pVideo" controls playsinline></video>
 </dialog>
 
-<script src="site.js"></script>
-<script type="module" src="toys.js"></script>
+<script src="site.js?v=3"></script>
+<script type="module" src="toys.js?v=3"></script>
 </body>
 </html>

@@ -30,11 +30,47 @@ const env = (() => {
 // ---------- загрузка ----------
 const draco = new DRACOLoader().setDecoderPath('vendor/draco/').setWorkerLimit(2);
 const loader = new GLTFLoader().setDRACOLoader(draco), cache = {};
-const load = n => cache[n] ??= loader.loadAsync(`models/${n}.glb`).then(g => {
+const load = n => cache[n] ??= loader.loadAsync(`models/${n}.glb?v=3`).then(g => {
   g.scene.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; o.material.envMapIntensity = 1; } });
   return g.scene;
 });
-const toy = async n => { const g = new THREE.Group(), m = (await load(n)).clone(true); g.add(m); g.part = k => m.getObjectByName(k); return g; };
+const toy = async n => { const g = new THREE.Group(), m = (await load(n)).clone(true); g.add(m); g.part = k => m.getObjectByName(k); return g.part('scared') ? hero(g, n.split('_')[0]) : g; };
+
+// ---------- герои: сидят на буквах, летят вместе с ними и боятся упасть ----------
+const HIGH = 1.76, V3 = new THREE.Vector3();             // высота буквы
+const ARMS = { seryoga: [-1.95, .42, -.3, .38], napoleon: [-1.35, .3, -.4, .3], borik: [-1.0, .3, .55, .32] };      // испуг: поворот и размах левой и правой руки
+function hero(g, kind) {
+  const h = g.part('head'); g.head = h; g.calm = g.part('calm'); g.scared = g.part('scared'); g.hat = g.part('hat');
+  for (const p of [g.calm, g.scared, g.hat]) if (p) { h.add(p); p.position.set(0, 0, 0); }
+  g.scared.visible = false; g.arms = [g.part('armL'), g.part('armR')]; g.kind = kind;
+  Object.assign(g, { fear: 0, f: 0, tilt: 0, tv: 0, hatY: 0, hatV: 0, side: 1, air: false }); return g;
+}
+// посадить героя на букву; lean = 'right': слева стенка, качаться можно только вправо
+function seat(g, on, lean) {
+  const a = g.base, b = on.base; g.on = on; g.lean = lean;
+  g.off = new THREE.Vector3(a.x - b.x, a.y - b.y, a.z - b.z).applyAxisAngle(UP, -b.ry);
+}
+function ride(g, dt) {                                    // место и наклон героя
+  const L = g.on || g, b = g.base, air = L.hop > .03, own = g.on ? 1 : .55;
+  if (air && !g.air) g.tv += g.side * 1.2 * own;
+  if (!air && g.air) { g.tv -= g.side * 2.5 * own; g.hatV = 3; g.side = -g.side; }
+  g.air = air; if (air) g.fear = 2.1; g.fear = max(0, g.fear - dt);
+  const want = min(1, g.fear / .8); g.f = damp(g.f, want, want > g.f ? 18 : 6, dt);
+  g.tv += (-58 * g.tilt - 2.6 * g.tv) * dt; g.tilt += g.tv * dt;
+  g.hatV -= 15 * dt; g.hatY = max(0, g.hatY + g.hatV * dt); if (!g.hatY) g.hatV = 0;
+  if (g.on) {
+    let z = g.tilt + g.f * sin(g.fear * 9) * .06; z = max(-.34, min(.34, z)); if (g.lean) z = -abs(z) * .7;
+    g.position.copy(g.off).multiply(L.scale).applyEuler(L.rotation).add(L.position); g.rotation.set(b.rx, b.ry, b.rz + L.rotation.z + z);
+    const s = 1 - max(-.07, min(.07, L.v * .02)); g.scale.y *= s; g.scale.x /= Math.sqrt(s); g.scale.z /= Math.sqrt(s);
+  } else g.rotation.z += g.tilt;
+}
+function panic(g, t) {                                    // лицо, руки, шляпа: поверх обычных движений сцены
+  const f = g.f, on = f > .35; g.scared.visible = on; g.calm.visible = !on; if (f < .001) return;
+  const [l, lw, r, rw] = ARMS[g.kind], [L, R] = g.arms;
+  L.rotation.z += (l + sin(t * 16) * lw - L.rotation.z) * f; R.rotation.z += (r + sin(t * 17 + 1.3) * rw - R.rotation.z) * f;
+  g.head.rotation.x += f * .24; g.head.rotation.y += f * sin(t * 9) * .16; g.head.rotation.z = -g.rotation.z * .5 * f;
+  if (g.hat) { g.hat.position.y = g.hatY; g.hat.rotation.z = g.hatY * .35 * g.side; }
+}
 
 // ---------- телефон, на экране которого играет ролик ----------
 const texLoader = new THREE.TextureLoader();
@@ -89,7 +125,9 @@ const put = (S, g, x, y, z, sc = 1, ry = 0, rx = 0, rz = 0) => {
   if (!g.parent) { S.root.add(g); S.toys.push(g); if (g.isPhone) S.phones.push(g); g.hop = 0; g.v = 0; g.pop = still ? 1 : 0; g.delay = S.toys.length * .07; g.phase = S.toys.length * 1.7; }
   return g;
 };
-const look = (h, S, k = 1) => { if (!h) return; h.rotation.y = damp(h.rotation.y, (mouse.x * .55 + (touch ? sin(S.t * .7) * .25 : 0)) * k, 6, S.dt); h.rotation.x = damp(h.rotation.x, mouse.y * .2, 6, S.dt); };
+const look = (h, S, k = 1) => {
+  const q = h.userData.q ??= { x: 0, y: 0 }; q.y = damp(q.y, (mouse.x * .55 + (touch ? sin(S.t * .7) * .25 : 0)) * k, 6, S.dt); q.x = damp(q.x, mouse.y * .2, 6, S.dt); h.rotation.set(q.x, q.y, 0);
+};
 
 // первый экран
 scene('hero', {
@@ -97,7 +135,7 @@ scene('hero', {
   async build(S) {
     const [L, ser, bor, nap, r1, r2, ph] = await Promise.all(['letters', 'seryoga_sit', 'borik', 'napoleon', 'rabbit', 'rabbit'].map(toy).concat(phone('rabbits')));
     const V = new THREE.MeshPhysicalMaterial({ color: '#FF4F1F', roughness: .3, clearcoat: 1, clearcoatRoughness: .12, vertexColors: true });
-    S.L = {}; for (const k of 'SPEL') { const g = new THREE.Group(), m = L.part(k); m.position.set(0, 0, 0); m.material = V; g.add(m); S.L[k] = g; }
+    S.L = {}; for (const k of 'SPEL') { const g = new THREE.Group(), m = L.part(k); m.position.set(0, 0, 0); m.material = V; g.add(m); g.letter = true; g.rock = g.rv = 0; S.L[k] = g; }
     Object.assign(S, { ser, bor, nap, r1, r2, ph });
     ph.video.loop = false;
     const reel = ['rabbits', 'baboon', 'baarle', 'pisa', 'collage', 'molasses', 'zanzibar', 'vasa', 'batya']; let i = 0;
@@ -109,11 +147,12 @@ scene('hero', {
       const x0 = -3.55, st = 1.58; 'SPEL'.split('').forEach((k, i) => put(S, L[k], x0 + i * st, 0, 0, 1, (i - 1.5) * -.04));
       put(S, S.ser, x0 + .02, 1.76, .1, .66, .12); put(S, S.nap, x0 + st * 2 + .06, 1.76, 0, .5, -.12);
       put(S, S.bor, x0 + st * 3 + .3, .45, .12, .66, -.2); put(S, S.r1, x0 + st + .42, 0, .75, .62, -.35); put(S, S.r2, x0 + st * 1.5 + .22, 0, .95, .46, .4);
-      put(S, S.ph, 3.45, 1.28, .1, 1.5, -.34, -.06, -.05);
+      put(S, S.ph, 3.45, 1.28, .1, 1.5, -.34, -.06, -.05); seat(S.ser, L.S); seat(S.nap, L.E); seat(S.bor, L.L, 'right'); L.S.over = L.P.over = null;
     } else {
       const k = 1.0, y = 1.98; put(S, L.S, -1.62, y, 0, k); put(S, L.P, -.12, y, 0, k); put(S, L.E, -1.62, 0, 0, k); put(S, L.L, -.12, 0, 0, k);
       put(S, S.ser, -1.6, y + 1.76, .1, .66, .15); put(S, S.nap, -.05, y + 1.8, 0, .46, 0); put(S, S.bor, .2, .45, .12, .58, -.1);
       put(S, S.r1, -.86, 0, .8, .5, -.3); put(S, S.r2, -1.95, 0, .85, .4, .4); put(S, S.ph, 1.55, 1.9, .1, 2.0, -.3, -.04, -.03);
+      seat(S.ser, L.S); seat(S.nap, L.P); seat(S.bor, L.L, 'right'); L.S.over = L.E; L.P.over = L.L;      // буквы в два ряда: нижняя подталкивает верхнюю
     }
   },
   tick(S, t) {
@@ -190,7 +229,7 @@ scene('contact', {
   tick(S, t) {
     look(S.ser.part('head'), S); S.ser.part('armR').rotation.z = sin(t * 6) * .25;
     const c = t % 3.2; S.stick.rotation.z = .42 * (c < .12 ? 1 - c / .12 : c < .3 ? 0 : min(1, (c - .3) / .5)) + .02;
-    const a = t * .75; S.plane.position.set(cos(a) * 1.55, 3.25 + sin(a * 2) * .28, sin(a) * 1.1); S.plane.rotation.set(.12, -a + PI, sin(a * 2) * -.12 - .35, 'YXZ');
+    const a = t * .75; S.plane.position.set(cos(a) * 1.55, 3.25 + sin(a * 2) * .28 + S.ser.hop, sin(a) * 1.1); S.plane.rotation.set(.12, -a + PI, sin(a * 2) * -.12 - .35, 'YXZ');
   },
 });
 
@@ -234,7 +273,7 @@ for (const S of scenes) {
   addEventListener('pointercancel', () => drag = null);
   addEventListener('pointerup', e => {
     if (!drag) return; const d = drag.d; drag = null; if (d > 8 || !S.ready) return;
-    const g = hit(S, e); if (!g) return; if (g.isPhone) SPEL.open(g.clip); else g.v = 3.4;
+    const g = hit(S, e); if (!g) return; if (g.isPhone) SPEL.open(g.clip); else if (!still) { const o = g.on || g; if (o.hop < .3) o.v = 3.25; }      // герой прыгает вместе со своей буквой
   });
   if (!touch) S.stage.addEventListener('pointermove', e => { if (S.ready && !drag) S.stage.style.cursor = hit(S, e) ? 'pointer' : ''; });
 }
@@ -273,12 +312,17 @@ function tick(now) {
     S.dt = dt; if (!still) S.t += dt;
     for (const g of S.toys) {
       const b = g.base; if (S.met && !S.met1) S.met1 = performance.now() | 0; if (S.met && g.pop < 1) { g.delay -= dt; if (g.delay <= 0) g.pop = min(1, g.pop + dt * 1.7); }
-      g.v -= 12 * dt; g.hop += g.v * dt; if (g.hop < 0) { g.hop = 0; g.v = 0; }
+      g.v -= 12 * dt; g.hop += g.v * dt;
+      if (g.over) { const f = g.over.hop + HIGH * (g.over.scale.y - 1) - .16; if (g.over.pop >= 1 && g.hop < f) { g.hop = f; g.v = max(g.v, g.over.v); } }
+      if (g.hop < 0) { if (g.letter && g.v < -1.6) { g.rv += (g.position.x > -1 ? .55 : -.55); g.v *= -.3; } else g.v = 0; g.hop = 0; }
       const p = g.pop, k = p >= 1 ? 1 : max(.001, 1 - exp(-6 * p) * cos(p * 9)), q = 1 + min(.12, g.hop * .2);
       g.position.set(b.x, b.y + g.hop, b.z); g.scale.set(b.sc * k / Math.sqrt(q), b.sc * k * q, b.sc * k / Math.sqrt(q)); g.rotation.set(b.rx, b.ry, b.rz);
+      if (g.letter) { g.rv += (-95 * g.rock - 6 * g.rv) * dt; g.rock += g.rv * dt; g.rotation.z += g.rock; }
+      if (g.arms) { ride(g, dt); for (const a of g.arms) a.rotation.set(0, 0, 0); }
     }
     S.root.rotation.y = mouse.x * .07;
     S.tick(S, S.t);
+    for (const g of S.toys) if (g.arms) panic(g, S.t);
     const y = H + PAD * 2 - (r.bottom + PAD);
     gl.setViewport(r.left, y, r.width, r.height); gl.setScissor(r.left, y, r.width, r.height); gl.render(S.s, S.cam);
   }
