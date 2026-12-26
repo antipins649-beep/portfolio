@@ -13,8 +13,8 @@
 <meta name="theme-color" content="#CFE6FB">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preload" href="font/rubik-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=5">
-<link rel="modulepreload" href="vendor/three.module.min.js"><link rel="modulepreload" href="vendor/three.core.min.js"><link rel="modulepreload" href="vendor/addons/loaders/GLTFLoader.js"><link rel="modulepreload" href="vendor/addons/loaders/DRACOLoader.js"><link rel="modulepreload" href="vendor/addons/utils/BufferGeometryUtils.js"><link rel="modulepreload" href="toys.js?v=5">
+<link rel="stylesheet" href="style.css?v=6">
+<link rel="modulepreload" href="vendor/three.module.min.js"><link rel="modulepreload" href="vendor/three.core.min.js"><link rel="modulepreload" href="vendor/addons/loaders/GLTFLoader.js"><link rel="modulepreload" href="vendor/addons/loaders/DRACOLoader.js"><link rel="modulepreload" href="vendor/addons/utils/BufferGeometryUtils.js"><link rel="modulepreload" href="toys.js?v=6">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
 </head>
 <body>
@@ -23,7 +23,7 @@
 <header class="nav">
   <a class="logo" href="#top" aria-label="SpeL, наверх">SpeL</a>
   <nav aria-label="Разделы">
-    <a href="#toon">3D</a><a href="#series">2D</a><a href="#maps">Карты</a><a href="#motion">Моушн</a><a href="#games">Игры</a><a href="#services">Услуги</a><a href="#order">Как заказать</a>
+    <a href="#toon">3D</a><a href="#series">2D</a><a href="#maps">Карты</a><a href="#motion">Моушн</a><a href="#interior">Интерьеры</a><a href="#games">Игры</a><a href="#services">Услуги</a><a href="#order">Как заказать</a>
   </nav>
   <a class="btn small" href="https://t.me/Spel_17?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%21%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D1%80%D0%BE%D0%BB%D0%B8%D0%BA.%0A%D0%A2%D0%B5%D0%BC%D0%B0%3A%20%0A%D0%93%D0%B4%D0%B5%20%D0%B2%D1%8B%D0%B9%D0%B4%D0%B5%D1%82%20%28TikTok%2C%20Shorts%2C%20YouTube%29%3A%20%0A%D0%94%D0%BB%D0%B8%D0%BD%D0%B0%3A%20%0A%D0%9F%D1%80%D0%B8%D0%BC%D0%B5%D1%80%2C%20%D0%BA%D0%BE%D1%82%D0%BE%D1%80%D1%8B%D0%B9%20%D0%BD%D1%80%D0%B0%D0%B2%D0%B8%D1%82%D1%81%D1%8F%3A%20" target="_blank" rel="noopener">Заказать</a>
 </header>
@@ -93,7 +93,18 @@
     </div>
   </section>
 
-  <section class="games" id="games" data-scene="games">
+  <section class="interior" id="interior" data-scene="interior">
+    <div class="in">
+      <div class="stage" role="img" aria-label="Игрушечная комната, в которой по очереди появляется мебель, и телефон с роликом про квартиру"></div>
+      <div class="txt">
+        <h2>3D-интерьеры</h2>
+        <p>Камера летит по серой модели, а квартира на глазах становится готовой. Для дизайнеров, застройщиков и мебельных брендов.</p>
+        <div class="list" data-list="interior"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="games flip" id="games" data-scene="games">
     <div class="in">
       <div class="stage" role="img" aria-label="Геймпад и телефон с игровым эдитом"></div>
       <div class="txt">
@@ -189,7 +200,7 @@
   <video id="pVideo" controls playsinline></video>
 </dialog>
 
-<script src="site.js?v=5"></script>
-<script type="module" src="toys.js?v=5"></script>
+<script src="site.js?v=6"></script>
+<script type="module" src="toys.js?v=6"></script>
 </body>
 </html>

@@ -12,7 +12,7 @@ let gl;
 try { gl = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' }); }
 catch (e) { canvas.remove(); SPEL.flat(); throw e; }
 gl.setClearColor(0, 0);
-gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFShadowMap;
+gl.localClippingEnabled = true; gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFShadowMap;
 gl.toneMapping = THREE.NeutralToneMapping; gl.toneMappingExposure = 1.12;
 
 // ---------- студийный свет: белая комната с большими софтбоксами ----------
@@ -85,7 +85,7 @@ async function phone(first, wide) {
   const fit = (t, w, h) => {                         // cover: заполнить экран без искажений
     t.flipY = false; t.center.set(.5, .5);
     let rx = 1, ry = 1; const a = wide ? h / w : w / h;   // пропорции картинки, если смотреть на вертикальный экран
-    if (a > A) rx = A / a; else ry = a / A;
+    if ((a > A) === !!wide) ry = wide ? A / a : a / A; else rx = wide ? a / A : A / a;       // rx режет ширину картинки, ry высоту
     if (wide) { t.rotation = PI / 2; t.repeat.set(rx, ry); } else { t.rotation = 0; t.repeat.set(rx, ry); }
     t.offset.set(0, 0); t.updateMatrix();
   };
@@ -122,7 +122,7 @@ function scene(id, o) {
 }
 const put = (S, g, x, y, z, sc = 1, ry = 0, rx = 0, rz = 0) => {
   g.position.set(x, y, z); g.scale.setScalar(sc); g.rotation.set(rx, ry, rz); g.base = { x, y, z, sc, ry, rx, rz };
-  if (!g.parent) { S.root.add(g); S.toys.push(g); if (g.isPhone) S.phones.push(g); g.hop = 0; g.v = 0; g.pop = still ? 1 : 0; g.delay = S.toys.length * .07; g.phase = S.toys.length * 1.7; }
+  if (!g.parent) { S.root.add(g); S.toys.push(g); if (g.isPhone) { S.phones.push(g); if (S.seen) g.play(true); } g.hop = 0; g.v = 0; g.pop = still ? 1 : 0; g.delay = S.toys.length * .07; g.phase = S.toys.length * 1.7; }
   return g;
 };
 const look = (h, S, k = 1) => {
@@ -208,6 +208,29 @@ scene('motion', {
   tick(S, t) {
     for (const g of S.toys) { g.position.y += sin(t * 1.1 + g.phase) * .09; g.rotation.z += sin(t * .8 + g.phase) * .05; }
     S.headphones.rotation.y += sin(t * .6) * .35 + S.spin; const c = (t % 2.6); if (c < .3) S.cursor.scale.multiplyScalar(1 - sin(c / .3 * PI) * .16); if (c > .1 && c < .5) S.pill.scale.multiplyScalar(1 + sin((c - .1) / .4 * PI) * .14);
+  },
+});
+
+// комната сама проходит путь из ролика: серая модель, отделка, мебель, и снова
+const DECOR = [['floorF', .5], ['wallL', 1.0], ['wallB', 1.3], ['rug', 1.95], ['sofa', 2.2], ['plant', 2.5], ['table', 2.75], ['lamp', 3.0], ['chair', 3.25], ['pic', 3.5]], ROOM_T = 11;
+const spring = x => x <= 0 ? 0 : x >= 1 ? 1 : 1 - exp(-6 * x) * cos(x * 9), ease = x => { x = min(1, max(0, x)); return x * x * (3 - 2 * x); };
+scene('interior', {
+  box: () => [4.7, 4.9], mid: () => 1.8, pitch: .3, shade: '#7a1f3a', dark: .24,
+  async build(S) { [S.room, S.ph] = await Promise.all([toy('room'), phone(SPEL.current.interior, true)]); 
+    S.decor = DECOR.map(([k, at]) => {               // стены не растягиваем, а открываем снизу вверх плоскостью отсечения
+      const o = S.room.part(k); if (!k.startsWith('wall')) return [o, k, at];
+      const cut = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0); o.traverse(m => { if (m.isMesh) { m.material = m.material.clone(); m.material.clippingPlanes = [cut]; m.material.clipShadows = true; } }); return [o, k, at, cut];
+    });
+  },
+  layout(S) { put(S, S.room, 0, 0, .35, 1.4, -.5); put(S, S.ph, .1, 3.08, -.9, 2.15, .14, -.2, PI / 2 + .04); },
+  tick(S, t) {
+    const u = still ? 6 : t % ROOM_T;
+    for (const [o, k, at, cut] of S.decor) {
+      const out = 1 - ease((u - ROOM_T + 1.1 - at * .12) / .4), flat = k === 'floorF';
+      const s = max(.0001, (flat || cut ? ease((u - at) / .7) : spring((u - at) / .9)) * out); o.visible = s > .001;
+      if (flat) o.scale.set(s, 1, 1); else if (cut) cut.constant = S.room.position.y + (.1 + 1.28 * s) * S.room.scale.y; else o.scale.setScalar(s);
+    }
+    S.room.rotation.y += S.spin + sin(t * .5) * .1; S.ph.position.y += sin(t * 1.1) * .05; S.ph.rotation.y += sin(t * .7) * .05;
   },
 });
 
